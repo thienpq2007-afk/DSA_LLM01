@@ -1,0 +1,89 @@
+#include<iostream>
+#include<string>
+using namespace std;
+
+struct SanPham
+{
+	string TenSanPham;
+	long double Gia;
+	long long SoLuong;
+};
+
+void Nhap(SanPham A[], int& n)
+{
+	cout << "Nhap so san pham: ";
+	cin >> n;
+	cin.ignore();
+	for (int i = 0; i < n; i++)
+	{
+		cout << "Nhap san pham thu " << i + 1 << endl;
+		cout << "Nhap ten san pham: ";
+		getline(cin >> ws, A[i].TenSanPham);
+		cout << "Nhap gia san pham: ";
+		while (cin >> A[i].Gia)
+		{
+			if (A[i].Gia <= 0)
+			{
+				cout << "Nhap lai gia san pham theo dung yeu cau: ";
+				continue;
+			}
+			else
+			{
+				break;
+			}
+		}
+		cout << "Nhap so luong san pham ban duoc: ";
+		while (cin >> A[i].SoLuong)
+		{
+			if (A[i].SoLuong < 0)
+			{
+				cout << "Nhap lai so luong san pham ban duoc theo dung yeu cau: ";
+				continue;
+			}
+			else
+			{
+				break;
+			}
+		}
+	}
+}
+
+void Selection_Sort(SanPham A[], int n)
+{
+	for (int i = 0; i < n - 1; i++)
+	{
+		int min = i;
+		for (int j = i + 1; j < n; j++)
+		{
+			if (A[j].SoLuong > A[min].SoLuong)
+			{
+				min = j;
+			}
+		}
+		if (min != i) {
+			SanPham temp = A[i];
+			A[i] = A[min];
+			A[min] = temp;
+		}
+	}
+}
+
+void Xuat(SanPham A[], int n)
+{
+	for (int i = 0; i < 5; i++)
+	{
+		cout << "san pham ban chay duoc thu: " << i + 1 << " " << "la: " << A[i].TenSanPham << "\t" << A[i].Gia << "\t" << A[i].SoLuong << "\n";
+	}
+}
+
+int main()
+{
+	SanPham A[1000];
+	int n;
+	cout << "====== QUAN LY SAN PHAM ======" << endl;
+	Nhap(A, n);
+	Selection_Sort(A, n);
+	cout << "====== TOP 5 BAN CHAY ======" << endl;
+	Xuat(A, n);
+	return 0;
+}
